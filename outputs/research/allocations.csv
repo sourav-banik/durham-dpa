@@ -1,0 +1,7 @@
+plan,household,annual_income,served,spent
+formula,A,60000,24,1500000
+formula,B,72000,19,1480000
+formula,C,90000,0,0
+minimum,A,60000,16,335968
+minimum,B,72000,24,890128
+minimum,C,90000,24,1084952

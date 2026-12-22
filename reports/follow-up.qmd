@@ -1,0 +1,138 @@
+---
+pagetitle: "Durham | Renters, public spending and household wealth"
+format:
+  html:
+    theme: none
+    css: policy-brief.css
+    embed-resources: true
+from: markdown-tex_math_dollars
+execute:
+  echo: false
+  message: false
+---
+
+```{r}
+saved <- function(name) read.csv(paste0("../outputs/research/", name, ".csv"))
+num <- function(x) formatC(x, digits = 0, format = "f", big.mark = ",")
+money <- function(x) paste0("$", num(x))
+estimate <- function(n, moe) paste0(num(n), " ± ", num(moe))
+area <- saved("geography")
+screens <- saved("renters-screens")
+cases <- saved("renters-scenarios")
+alloc <- saved("allocations")
+totals <- aggregate(cbind(served, spent) ~ plan, alloc, sum)
+wealth <- saved("wealth")
+base <- subset(wealth, scenario == "Baseline")
+coverage <- read.csv("../outputs/tax-coverage.csv")
+historical <- subset(screens, screen == "below_2024")
+typical <- subset(cases, cash == 16000 & debt == 300)
+```
+
+::: {.mast}
+Durham / Down payment assistance / Follow-up research
+:::
+
+# Who gains a choice, and what does it cost?
+
+::: {.lead}
+The survey counts renter households. A separate fictional exercise assigns scarce homes. A third comparison follows one buyer’s finances after a move. Each answers a different question.
+:::
+
+## How many renters could gain an option?
+
+Under nine combinations of savings and debt, **`r num(min(cases$households))` to `r num(max(cases$households))` renter households** could afford at least one additional recorded sale with assistance. At $16,000 in cash and $300 in monthly debt, the estimate is **`r estimate(typical$households, typical$moe90)`**. These estimates cover the two Durham County survey areas. They do not establish mortgage readiness or program eligibility.
+
+Each cell counts households once, even if several homes fit. The ± amounts are 90% survey margins of error. The range across cells reflects different assumptions about finances.
+
+```{r}
+grid <- matrix(estimate(cases$households, cases$moe90), nrow = 3)
+knitr::kable(cbind(money(unique(cases$cash)), grid), format = "pipe",
+             col.names = c("Savings", paste(money(unique(cases$debt)), "debt/mo")), align = "lrrr")
+```
+
+We held each household’s reported income and size fixed and assigned the same savings and debt to everyone within a cell. We tested the same `r num(typical$usable_sales)` Durham sales from January 2024 through November 2026 with and without help. One newly affordable sale is enough, even for someone who could already buy a cheaper home. Many households can count the same home. This test says little about the number of homes available at one time or whether they suit each family.
+
+**Tax inputs.** `r coverage$tax_year` assessments and rates supported estimates for `r num(coverage$estimated)` of `r num(coverage$retained)` retained sales. `r if (coverage$comparable > 0) sprintf("Comparable bills covered %s sales (%.2f%% of retained sales).", num(coverage$comparable), coverage$bill_coverage_pct) else "Only assessment-based estimates were available. No comparable bills were used."`
+
+### Why the city’s 34,400 differs
+
+The [December housing needs assessment](https://www.durhamnc.gov/5578/Affordable-Housing-Plan-Investment-Strat) (p. 46) puts about 34,400 **city** renter households below 80% of area median income in 2024. The closest comparison here is **`r estimate(historical$households, historical$moe90)`** below the [2024 HUD low-income limits](https://www.huduser.gov/portal/datasets/home-datasets/files/HOME_IncomeLmts_State_NC_2024.pdf#page=2), `r num(historical$households - 34400)` higher. The city figure falls within that survey interval. The two geographies and screening methods can differ, so we cannot attribute the difference to one cause.
+
+The 2024 Census Public Use Microdata Areas **01301 and 01302** cover northern and southern Durham County. Together they include `r round(area$city_area_covered_pct, 2)`% of the city’s mapped area. Only `r round(area$puma_area_in_city_pct, 2)`% of their combined area is inside the city. These are polygon areas including water. They cannot tell us the fraction of renters inside city limits. We applied no area-based adjustment to household counts.
+
+### How income and size affect the count
+
+The [2024 American Community Survey one-year housing file](https://www.census.gov/programs-surveys/acs/microdata/access.2024.html) includes `r screens$records[1]` renter records here, representing `r estimate(screens$households[1], screens$moe90[1])` households. Applying the higher FY2026 limits to 2024 incomes puts `r estimate(screens$households[3], screens$moe90[3])` within the income screen before considering savings, debt or home prices. We assumed no income growth. One sampled household exceeded the eight-person table and remains unclassified.
+
+```{r}
+breakdown <- function(file, label) {
+  x <- saved(file)
+  knitr::kable(data.frame(x$band, x$records, estimate(x$households, x$moe90),
+                          estimate(x$within_2026, x$moe90_within)),
+               col.names = c(label, "Records", "All renters", "Within FY2026 limit"),
+               align = "lrrr", format = "pipe")
+}
+breakdown("renters-sizes", "People")
+```
+
+```{r}
+breakdown("renters-income", "Annual income")
+```
+
+::: {.methods}
+The two tables describe the same households. We counted each occupied renter unit once (TEN 3 or 4, including no cash rent). We used NP for household size and HINCP × ADJINC / 1,000,000 for income in 2024 dollars. The 2024 comparison uses strictly below the limit. The FY2026 screen includes the limit. We used [tidycensus](https://walker-data.com/tidycensus/reference/to_survey.html) and survey with WGTP and 80 [housing replicate weights](https://www2.census.gov/programs-surveys/acs/tech_docs/pums/accuracy/2024AccuracyPUMS.pdf). Each margin is 1.645 times the replicate standard error. Geography, assumed finances, loan approval, prior ownership and the limited sales sample add uncertainty outside those margins.
+:::
+
+## How far could $3 million go?
+
+We gave both plans 72 fictional buyers, 24 in each household profile, and 64 fictional homes. Under the current maximum formula, **`r totals$served[1]` buyers** used **`r money(totals$spent[1])`**. The smallest sufficient awards served **`r totals$served[2]` buyers** for **`r money(totals$spent[2])`**.
+
+```{r}
+current <- subset(alloc, plan == "formula")
+minimum <- subset(alloc, plan == "minimum")
+knitr::kable(data.frame(money(current$annual_income), current$served, money(current$spent),
+                        minimum$served, money(minimum$spent)),
+             col.names = c("Income", "Formula buyers", "Spent", "Minimum buyers", "Spent"),
+             format = "pipe", align = "lrrrr")
+```
+
+**Who loses out?** The $60,000 group receives `r current$served[1] - minimum$served[1]` fewer homes under the minimum plan. That plan uses all 64 homes and leaves `r money(3000000 - totals$spent[2])` unspent. A goal of serving lower-income buyers first could lead to a different allocation.
+
+Each household has three people, $16,000 cash and $300 monthly debt. Eight homes at each price cost $225,000, $250,000, $275,000, $300,000, $320,000, $345,000, $370,000 and $400,000. Assessments equal prices. Both plans use the standard 2026 city tax rate and the main study’s financing assumptions.
+
+We excluded pairs that already fit without aid or failed even at the maximum. One plan awards 25% of price up to $80,000. The other finds the smallest whole-dollar award that covers both closing and monthly shortfalls within that cap. For example, B needs only $2,000 more at closing on a $225,000 purchase. The maximum formula gives $56,250.
+
+The integer program maximizes purchases and then minimizes total spending, favoring lower income ranks for tied costs. Each buyer and home appears at most once per plan. The budget covers awards only. This exercise assumes interchangeable homes at the same price and makes no prediction about applications.
+
+## When does buying leave more wealth?
+
+Household B compares a rental with a $320,000 purchase over the same moving dates. **Renting leads at year 3. Buying leads at years 5, 10 and 15.** The figures below measure wealth tied to housing choices in today’s dollars. The separate mortgage savings calculation compares two loans and does not enter these results.
+
+```{r}
+knitr::kable(data.frame(base$years, money(base$rent_today), money(base$buy_today),
+                        base$higher, money(abs(base$gap))),
+             col.names = c("Move after years", "Renting", "Buying", "Higher wealth", "Lead"),
+             align = "rrrrr", format = "pipe")
+```
+
+The buyer spends $9,600 of $16,000 on closing and $6,400 on the price. An $80,000 city loan leaves a $233,600 mortgage at 6.5% for 30 years. The $1,897.52 monthly payment includes fixed tax and insurance estimates. Maintenance adds 1% of each year’s opening home value, spread across twelve months. At sale, the owner pays 6% selling costs, the remaining first mortgage and the unforgiven city balance.
+
+Rent starts at $1,700 per month and rises 3% annually. The renter invests the initial $16,000. Each month both paths have the same resources, enough to cover the more expensive choice. The cheaper path invests the difference at month end. The assumed annual return is 5%, home appreciation is 2% and the annual discount rate is 3%. We compound deposits to the move date, add net sale proceeds on the ownership side, then divide each balance by 1.03 raised to the years held.
+
+### Which assumptions change the result?
+
+```{r}
+# Each cell names the winner and shows the difference in today's dollars.
+labels <- c("Baseline", "Rent $1,300", "Rent $2,200", "Rent growth 0%", "Home growth 0%",
+            "Home growth −2%", "Maintenance 2%", "Selling cost 9%", "Return 8%")
+winner <- paste(ifelse(wealth$gap > 0, "Buy", "Rent"), money(abs(wealth$gap)))
+winner[wealth$reversal] <- paste0("**", winner[wealth$reversal], "**")
+knitr::kable(cbind(labels, matrix(winner, ncol = 4, byrow = TRUE)),
+             col.names = c("One change", paste("Year", base$years)), format = "pipe", align = "lrrrr")
+```
+
+**Bold cells reverse the baseline winner.** At year 5, lower rent, flat or falling home values, or double the maintenance rate favor renting. A 2% annual home value decline favors renting at every date tested. The four moving dates cannot pinpoint a break-even month.
+
+::: {.methods}
+These fictional paths assume the household can fund the higher monthly cost, including maintenance. They exclude investment and income taxes, moving expenses, rental deposits and differences in utilities. The payment test alone cannot establish that the buyer has enough cash reserves.
+:::

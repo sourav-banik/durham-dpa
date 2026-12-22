@@ -1,0 +1,3 @@
+option,assessment,rate_per_100,price,buyer_cash,closing_costs,cash_for_fees,cash_for_price,assistance,assistance_for_fees,assistance_for_price,unpaid_fees,first_mortgage,minimum_down,down_payment_shortfall,cash_ok,principal_interest,monthly_tax,homeowners_insurance,mortgage_insurance,dues,extra_monthly_cost,monthly_payment
+assisted,320000,1.0163,320000,16000,9600,9600,6400,80000,0,80000,0,233600,16000,0,TRUE,1476.51,271.01,150,0,0,0,1897.52
+unassisted,320000,1.0163,320000,16000,9600,9600,6400,0,0,0,0,313600,16000,9600,FALSE,1982.17,271.01,150,130.67,0,0,2533.85

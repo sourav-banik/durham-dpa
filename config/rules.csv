@@ -1,0 +1,18 @@
+rule,household_size,value,unit,source_date,source
+income_limit,1,71200,USD_per_year,2026-06-01,HUD FY2026 HOME p. 1
+income_limit,2,81400,USD_per_year,2026-06-01,HUD FY2026 HOME p. 1
+income_limit,3,91550,USD_per_year,2026-06-01,HUD FY2026 HOME p. 1
+income_limit,4,101700,USD_per_year,2026-06-01,HUD FY2026 HOME p. 1
+income_limit,5,109850,USD_per_year,2026-06-01,HUD FY2026 HOME p. 1
+income_limit,6,118000,USD_per_year,2026-06-01,HUD FY2026 HOME p. 1
+income_limit,7,126150,USD_per_year,2026-06-01,HUD FY2026 HOME p. 1
+income_limit,8,134250,USD_per_year,2026-06-01,HUD FY2026 HOME p. 1
+price_ceiling,,400000,USD,2026-04-16,Durham DPA p. 27
+award_rate,,0.25,fraction_of_price,2026-04-16,Durham DPA p. 20
+award_cap,,80000,USD,2026-04-16,Durham DPA p. 20
+minimum_buyer_contribution,,1000,USD,2026-04-16,Durham DPA p. 21
+liquid_asset_threshold,,25000,USD,2026-04-16,Durham DPA p. 21
+standard_housing_ratio,,0.35,fraction_of_gross_income,2026-04-16,Durham DPA p. 22
+total_debt_ratio,,0.45,fraction_of_gross_income,2026-04-16,Durham DPA p. 22
+fixed_mortgage_term,,30,years,2026-04-16,Durham DPA p. 24
+forgiveness_period,,15,years_of_occupancy,2026-04-16,Durham DPA p. 7

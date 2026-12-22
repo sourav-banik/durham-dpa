@@ -1,0 +1,215 @@
+---
+pagetitle: "How far does down payment assistance go in Durham?"
+format:
+  html:
+    theme: none
+    linkcolor: "#006758"
+    css: policy-brief.css
+    embed-resources: true
+    toc: false
+from: markdown-tex_math_dollars
+execute:
+  echo: false
+  message: false
+---
+
+```{r}
+# Use the same sales, households and one-at-a-time comparisons as the calculator.
+source("../R/mortgage.R")
+source("../R/map.R")
+saved <- function(name) read.csv(file.path("../outputs", paste0(name, ".csv")),
+                                 na.strings = c("", "Unavailable"))
+num <- function(x) formatC(x, format = "f", digits = 0, big.mark = ",")
+dollars <- function(x) paste0("$", num(x))
+amount <- function(x) paste0("$", formatC(x, format = "f", digits = 2, big.mark = ","))
+city <- saved("affordability-city")
+tracts <- saved("affordability-tracts")
+tracts$GEOID <- as.character(tracts$GEOID)
+runs <- saved("sensitivity-households")
+base <- subset(runs, run == "baseline")
+loans <- saved("closing-worksheet")
+aided <- loans[1, ]
+solo <- loans[2, ]
+rules <- read.csv("../config/rules.csv")
+decisions <- saved("sale-decisions")
+geo <- saved("geography-counts")
+bills <- saved("city-bill-coverage")
+check <- saved("property-tax-summary")
+pairs <- readRDS("../data/processed/purchase_scenarios.rds")
+usable <- subset(pairs, !missing_tax)
+cash_only <- with(usable, tapply(unassisted_cash_shortfall > 0 & unassisted_budget_left >= 0,
+                               household, sum))
+payment_only <- with(usable, tapply(assisted_cash_shortfall == 0 & assisted_budget_left < 0,
+                                  household, sum))
+above <- sum(usable$household == "B" & usable$price_above_ceiling)
+bill_count <- function(status) bills$retained_sales[bills$bill_status == status]
+change_B <- function(name) runs$affordable_now[runs$household == "B" & runs$run == name] -
+  base$affordable_now[base$household == "B"]
+B <- subset(city, household == "B")
+```
+
+::: {.mast}
+Durham, North Carolina &nbsp; / &nbsp; Policy brief &nbsp; / &nbsp; 2026
+:::
+
+# How far does down payment assistance go in Durham?
+
+::: {.lead}
+For a three-person household earning **$72,000 a year**, assistance put **`r num(B$additional_homes)` more homes** within reach. Raising the price ceiling alone added none for this household. Monthly payments still exceeded its budget.
+:::
+
+## 1. How many more homes come within reach?
+
+We tested **`r num(B$usable_sales)` recorded single-family sales** in Durham from January 2024 through November 2026. Each example household has three people, $16,000 cash and $300 in other monthly debt. The chart shows the share of those past sales each could afford under 2026 conditions.
+
+::: {.comparison}
+![](../outputs/household-comparison.png){fig-alt="Of 7,289 usable sales, affordability rises from 4.36% to 13.43% for A, 4.38% to 23.89% for B and 4.38% to 36.48% for C."}
+:::
+
+```{r}
+knitr::kable(data.frame(
+  Household = city$household, Without = num(city$affordable_without),
+  With = num(city$affordable_with_option), Added = num(city$additional_homes),
+  Gain = sprintf("%.2f pp", city$gain_pp), Outside = num(base$out_of_reach)
+), col.names = c("Household", "Without aid", "With aid available", "Added", "Gain", "Still out of reach"),
+align = "lrrrrr", format = "pipe")
+```
+
+[Counts are homes. Gain is in percentage points (pp). Buyers can still choose to buy without aid.]{.note}
+
+## 2. Who still falls short, and why?
+
+**Cash and monthly costs are separate tests.** Without aid, the payment fit but closing cash fell short on `r num(cash_only["A"])` sales for A, `r num(cash_only["B"])` for B and `r num(cash_only["C"])` for C. All three failed both tests on `r num(above)` sales above the $400,000 assistance ceiling. At or below that ceiling, monthly costs alone ruled out `r num(payment_only["A"])` homes for A, `r num(payment_only["B"])` for B and `r num(payment_only["C"])` for C even with aid.
+
+::: {.example}
+**Worked example · Household B considers a `r dollars(aided$price)` home**
+
+Closing costs of `r dollars(aided$closing_costs)` use 3% of the price. B has `r dollars(aided$cash_for_price)` left, `r dollars(solo$down_payment_shortfall)` short of the assumed 5% down payment. The `r dollars(aided$assistance)` award cuts the first mortgage from `r dollars(solo$first_mortgage)` to `r dollars(aided$first_mortgage)`.
+
+With a `r dollars(aided$assessment)` assessment, monthly costs are `r amount(aided$principal_interest)` for the mortgage, `r amount(aided$monthly_tax)` for tax and `r dollars(aided$homeowners_insurance)` for insurance. **`r amount(aided$monthly_payment)` leaves `r amount(base$budget[2] - aided$monthly_payment)`** of B’s `r dollars(base$budget[2])` budget. The hypothetical unassisted payment is `r amount(solo$monthly_payment)`.
+:::
+
+::: {.page}
+## 3. Where does assistance make the biggest difference?
+
+```{r}
+# Use the city portions of the tracts and the same colors as the interactive map.
+boundary <- map_tracts(readRDS("../data/processed/tracts_2026.rds"),
+                       readRDS("../data/processed/city_2026.rds"))
+districts <- dplyr::left_join(boundary, subset(tracts, household == "B"), by = "GEOID")
+districts <- sf::st_transform(districts, 2264)
+districts$fill <- tract_fill(districts)
+ranked <- subset(sf::st_drop_geometry(districts), usable_sales >= 10)
+top <- ranked[which.max(ranked$gain_pp), ]
+most <- ranked[which.max(ranked$additional_homes), ]
+markers <- districts[match(c(top$GEOID, most$GEOID), districts$GEOID), ]
+sf::st_geometry(markers) <- sf::st_point_on_surface(sf::st_geometry(markers))
+```
+
+::: {.maprow}
+::: {.map}
+```{r}
+#| fig-width: 4.5
+#| fig-height: 5.5
+#| dpi: 160
+#| fig-alt: "Household B's share of newly affordable sales in each Durham census tract. Markers identify the largest share and largest count among tracts with ten or more sales."
+ggplot2::ggplot(districts) +
+  ggplot2::geom_sf(ggplot2::aes(fill = fill), colour = "white", linewidth = 0.18) +
+  ggplot2::scale_fill_identity() +
+  ggplot2::geom_sf(data = markers, size = 7, shape = 21, fill = "white", colour = "#153a50") +
+  ggplot2::geom_sf_text(data = markers, ggplot2::aes(label = c("1", "2")),
+                        fontface = "bold", colour = "#153a50") +
+  ggplot2::coord_sf(expand = FALSE) + ggplot2::theme_void()
+```
+:::
+
+::: {.maptext}
+**Household B · $72,000 income**
+
+Each census tract is a small area defined by the Census Bureau. Color shows the share of usable sales in that tract that B could afford only with aid.
+
+<div class="scale"><span>0–&lt;5%</span><span>5–&lt;15%</span><span>15–&lt;30%</span><span>30–&lt;50%</span><span>50%+</span></div>
+<div class="keys"><span>1–9 sales</span><span>No usable sales</span></div>
+
+Among `r nrow(ranked)` tracts with at least ten usable sales, the largest share and the largest count occurred in different places.
+
+1. **Tract `r top$tract`** had the largest share. Aid brought `r top$additional_homes` of `r top$usable_sales` sales within reach (`r sprintf("%.0f%%", top$gain_pp)`).
+2. **Tract `r most$tract`** added the most homes. Another `r most$additional_homes` of `r most$usable_sales` sales fit (`r sprintf("%.2f%%", most$gain_pp)`).
+
+In `r sum(ranked$additional_homes == 0)` of those `r nrow(ranked)` tracts, aid added no homes for B.
+:::
+:::
+
+## 4. What is the city loan worth over time?
+
+```{r}
+# The financing example holds all other costs equal and puts all cash toward the price.
+stay <- compare_mortgages(304000, 224000, 80000, 0.065, 12 * c(3, 5, 10, 15), rules)
+```
+
+In a separate financing example, the buyer puts the entire $16,000 toward a $320,000 price and pays fees separately. The $80,000 award cuts the mortgage from $304,000 to $224,000. With a 30-year loan at 6.5% annual interest, the buyer saves **`r amount(stay$monthly_savings[1])` each month** in principal and interest.
+
+```{r}
+knitr::kable(data.frame(Years = stay$months / 12, Owed = dollars(stay$city_balance),
+                         Benefit = dollars(stay$benefit)),
+             col.names = c("Completed years", "Owed to Durham", "Total financing benefit"),
+             align = "lrr", format = "pipe")
+```
+
+Durham forgives one fifteenth of the interest-free loan for each full year of occupancy. Selling or moving out early can make the balance due. The benefit adds payments saved and the difference in remaining mortgage balances, then subtracts the city balance once. These are cumulative dollars. The comparison does not measure savings over renting.
+
+**For buyers and counselors** — Check cash, monthly costs and the balance due at the likely move date before choosing a loan. Ask an approved lender to confirm eligibility, appraisal, inspection and title.
+:::
+
+::: {.page}
+## 5. Which policy changes expand housing choice?
+
+We changed one rule at a time. The city loan can cover up to 25% of the purchase price, capped at $80,000. All three examples meet the $91,550 income limit for three people and the $1,000 buyer contribution minimum.
+
+```{r}
+cap <- subset(runs, run == "cap_60000")
+ceiling <- subset(runs, run == "ceiling_450000")
+knitr::kable(data.frame(
+  Change = c("Lower award cap to $60,000", "Raise price ceiling to $450,000"),
+  A = c(-cap$lost_homes[1], ceiling$gained_homes[1]),
+  B = c(-cap$lost_homes[2], ceiling$gained_homes[2]),
+  C = c(-cap$lost_homes[3], ceiling$gained_homes[3])),
+  col.names = c("Change in affordable homes", "A", "B", "C"), align = "lrrr", format = "pipe")
+```
+
+**For city staff** — The higher ceiling added `r ceiling$gained_homes[3]` homes only for C. The smaller award reduced options for all three. For B, changing the annual mortgage rate from 6.5% to 5.5% added `r change_B("rate_5.5pct")` homes, while 7.5% removed `r -change_B("rate_7.5pct")`. Adding $100 in monthly costs removed `r -change_B("extra_cost_100")`.
+
+## 6. How much do property taxes affect affordability?
+
+**Recorded bills.** Of `r num(geo$retained)` city sales, `r num(check$comparable_bills)` had comparable 2026 bills. Another `r bill_count("matched but unsuitable")` bills were unsuitable, `r bill_count("unmatched")` sales had no match and `r bill_count("unresolved")` matches were unresolved. The median absolute gap from the estimate was `r amount(check$median_absolute_difference_usd_per_year)` a year in this screened group. Rounding tax components separately explained all five of the largest one-cent gaps reviewed.
+
+**Limits of the check.** The initial screen set aside 64 bills with gaps over two cents. One assessment differed. Among the other 63 the largest gap was $5,027.26. The file could not explain those differences or separate every fee and owner-specific reduction.
+
+**Modeled buyer costs.** We applied 2026 district rates to assessed values for every sale year. The payment includes the resulting monthly estimate once. A previous owner’s bill serves only as a check.
+
+**Hypothetical increases.** Each cell shows homes lost and the share of that household’s initially affordable homes lost. Only the tax estimate changes. These scenarios are not forecasts.
+
+```{r}
+tax <- subset(runs, setting == "tax_increase")
+losses <- function(id) {
+  rows <- subset(tax, household == id)
+  sprintf("%d (%.2f%%)", rows$lost_homes, rows$pct_lost)
+}
+knitr::kable(data.frame(Rise = paste0(100 * unique(tax$value), "%"),
+                        A = losses("A"), B = losses("B"), C = losses("C")),
+             col.names = c("Tax increase", paste0(city$household, " (", num(city$affordable_with_option), " homes)")),
+             align = "lrrr", format = "pipe")
+```
+
+At a 20% increase in estimated tax, **B lost the most homes (134)**. **A lost the largest share (9.50% of 979)**. C lost 6 of 2,659.
+
+::: {.methods}
+### Which records did we count?
+
+Of `r num(sum(decisions$records))` county records, `r num(sum(decisions$records[decisions$decision == "excluded"]))` were excluded. They included 5,254 other property types, 1,796 missing or nonpositive prices, 1,727 vacant lots, 41 records on multi-home deeds and 7 other reviewed exclusions. Another 661 remained unresolved because of deed, price or building questions. Removing `r num(geo$outside_city)` sales outside city limits left `r num(geo$retained)`. Missing assessments kept `r B$missing_tax_sales` out of the affordability analysis.
+
+Housing costs cannot exceed 35% of gross monthly income or 45% of that income less other debt. We assume $150 monthly homeowners insurance, no dues and annual mortgage insurance of 0.5% of the initial loan when it exceeds 80% of the price.
+
+[City program](https://www.durhamnc.gov/4609/Down-Payment-Assistance-Program) · [Underwriting rules](https://www.durhamnc.gov/DocumentCenter/View/69384/DPA-Program-Policy-and-Underwriting-Guidelines-Rev-41626) · [County tax rates](https://dconc.gov/Tax-Administration/Payment-Options-and-Collections/Tax-Rates1) · [County records](https://dconc.gov/Tax-Administration/Real-Property/Real-Property-Database) · [Census tracts](https://www2.census.gov/geo/tiger/TIGER2026/TRACT/)
+:::
+:::

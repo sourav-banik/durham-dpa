@@ -1,0 +1,13 @@
+household,outcome,sales
+A,affordable only with help,661
+A,affordable without help,318
+A,still out of reach,6310
+A,tax estimate unavailable,28
+B,affordable only with help,1422
+B,affordable without help,319
+B,still out of reach,5548
+B,tax estimate unavailable,28
+C,affordable only with help,2340
+C,affordable without help,319
+C,still out of reach,4630
+C,tax estimate unavailable,28

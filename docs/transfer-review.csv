@@ -1,0 +1,9 @@
+REID,sale_date,price_usd,sale_book,sale_page,sale_decision,sale_note
+217213,2024-03-19,1,010070,00008,exclude,Nominal quitclaim transfer
+163786,2024-04-09,1,010081,00818,exclude,Nominal quitclaim transfer
+122856,2024-08-29,1,010162,00865,exclude,Nominal quitclaim transfer
+111216,2024-10-04,560000,010183,00676,use,One house plus unbuilt REID 240352 with a zero allocation
+100159,2025-07-15,412500,010346,00403,exclude,Second house on the package sale reviewed under REID 100070
+136684,2026-05-05,2922500,010537,00534,use,One house and confirmed price despite a large difference from assessment
+242545,2026-05-06,640000,010538,00148,use,One house and confirmed price after earlier transfers
+186226,2026-09-01,4775,010618,00025,hold,Another deed on the same day recorded a $485000 sale

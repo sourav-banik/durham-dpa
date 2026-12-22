@@ -1,0 +1,60 @@
+* { box-sizing: border-box }
+body { margin: 0 auto; max-width: 860px; padding: 36px 34px 52px; color: #19384b;
+  font: 17px/1.52 "Segoe UI", Arial, sans-serif; font-variant-numeric: tabular-nums }
+.mast { border-top: 6px solid #087564; padding-top: 14px; text-transform: uppercase;
+  font-size: 13px; font-weight: 700; letter-spacing: 1.4px; color: #007565 }
+h1, h2 { font-family: Georgia, serif; letter-spacing: -.02em; font-weight: 500; line-height: 1.13 }
+h1 { font-size: clamp(35px, 5.2vw, 51px); margin: 16px 0 }
+h2 { font-size: 30px; border-top: 1px solid #b7ccc6; padding-top: 24px; margin: 34px 0 14px }
+h3 { margin: 0; font-size: 16px }
+p { margin: 10px 0 15px }
+a, strong { color: #006758 }
+.lead { font-size: 21px; line-height: 1.45 }
+table { border-collapse: collapse; width: 100%; font-size: .94em; margin-top: 16px }
+th, td { padding: 7px 9px; border-bottom: 1px solid #d4e3e1 }
+th { background: #e6f3ef; font-weight: 650 }
+.note,.methods { font-size: 14px; color: #415e69 }
+.example { background: #f0f7f4; border-left: 4px solid #087564; padding: 4px 20px }
+.methods { border-top: 2px solid #087564; margin-top: 26px; padding-top: 14px }
+figure, .cell, .cell-output-display, .comparison p, .map p { margin: 0 }
+img { max-width: 100%; height: auto; display: block; margin: auto }
+.comparison img { width: 95% }
+.maprow { display: grid; grid-template-columns: 43% 1fr; gap: 26px; align-items: center }
+.maptext { font-size: 16px }
+.maptext ol { padding-left: 20px }
+.maptext li { margin-bottom: 12px }
+.maptext li::marker { color: #007565; font-weight: bold }
+.scale { display: flex; font-size: 12px; text-align: center }
+.scale span { flex: 1; border-top: 10px solid #bce5dd; padding-top: 3px }
+.scale span:nth-child(2) { border-color: #7ed1b4 }
+.scale span:nth-child(3) { border-color: #35ac9a }
+.scale span:nth-child(4) { border-color: #09787e }
+.scale span:nth-child(5) { border-color: #183e5a }
+.keys { font-size: 13px; margin: 10px 0 14px }
+.keys span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin: 0 6px 0 10px; background: #f7c46d }
+.keys span + span::before { background: #a7b4bf }
+@media screen and (max-width:650px) {
+  body { font-size: 16px; padding: 20px 14px }
+  .maprow { display: block }
+  .map img { width: 78% }
+  .lead { font-size: 18px }
+  h2 { font-size: 25px }
+  td, th { padding: 6px 3px; font-size: 12px }
+  .comparison img { width: 100% }
+}
+@page { size: letter; margin: .55in }
+@media print {
+  body { padding: 0; font-size: 10pt; line-height: 1.29; print-color-adjust: exact }
+  .page { break-before: page }
+  h1 { font-size: 26pt; margin: 8px 0 }
+  h2 { font-size: 17pt; padding-top: 10px; margin: 14px 0 8px }
+  .page h2:first-child { margin-top: 0 }
+  .lead { font-size: 13pt }
+  p { margin: 7px 0 9px }
+  th,td { padding: 4px 7px }
+  .comparison img { width: 57% }
+  table { margin-top: 8px }
+  .maptext { font-size: 11pt }
+  .note,.methods { font-size: 9pt }
+  .methods { margin-top: 12px; padding-top: 8px }
+}

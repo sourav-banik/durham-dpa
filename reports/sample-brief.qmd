@@ -1,0 +1,53 @@
+---
+pagetitle: "Fictional demo | Durham down payment assistance"
+format:
+  html:
+    theme: none
+    css: policy-brief.css
+    embed-resources: true
+from: markdown-tex_math_dollars
+execute:
+  echo: false
+---
+
+```{r}
+summary <- read.csv("../outputs/sample/affordability.csv")
+pairs <- read.csv("../outputs/sample/purchases.csv")
+checks <- read.csv("../outputs/sample/property-tax-checks.csv")
+home <- subset(pairs, household == "B" & sale_id == "S002")
+money <- function(x) paste0("$", formatC(x, format = "f", digits = 2, big.mark = ","))
+```
+
+::: {.mast}
+Fictional demo / Durham down payment assistance
+:::
+
+# Which homes fit the budget?
+
+::: {.lead}
+These three sales and their bills are fictional. They illustrate how cash at closing and a monthly budget affect a buyer’s choices. They cannot tell us how many homes in Durham are affordable.
+:::
+
+Each row counts the same three homes. A home counts as affordable when the household has enough cash at closing and can cover the monthly payment.
+
+```{r}
+knitr::kable(summary[c("household", "affordable_without", "affordable_with_option", "additional_homes")],
+             col.names = c("Household", "Without help", "With help available", "Added homes"),
+             format = "pipe")
+```
+
+## What changes for household B?
+
+::: {.example}
+For the **`r money(home$sale_price)`** home, B has `r money(home$available_cash)` in cash and falls `r money(home$unassisted_cash_shortfall)` short at closing without assistance.
+
+With `r money(home$award)` in assistance, B can close. The monthly payment drops from `r money(home$unassisted_monthly_payment)` to **`r money(home$assisted_monthly_payment)`**, leaving `r money(home$assisted_budget_left)` of the `r money(home$budget)` monthly budget.
+:::
+
+## What if taxes rise?
+
+This fictional home has an assessment of `r money(checks$assessment[checks$sale_id == home$sale_id])`. The payment includes `r money(home$monthly_tax)` in estimated monthly tax. A hypothetical 15% tax increase would raise the payment to **`r money(home$assisted_monthly_payment - home$monthly_tax + round(home$monthly_tax * 1.15, 2))`**. That would put this home over B’s budget.
+
+::: {.methods}
+The model estimates taxes from assessments and 2026 district rates. It checks `r nrow(checks)` fictional bills against those estimates. The third sale has no matching bill, but its assessment and rate still support an estimate. No bill is added to the payment.
+:::

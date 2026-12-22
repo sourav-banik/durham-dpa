@@ -1,0 +1,254 @@
+run,setting,value,household,baseline_outcome,outcome,sales
+baseline,tax_increase,0,A,affordable only with help,affordable only with help,661
+baseline,tax_increase,0,A,affordable without help,affordable without help,318
+baseline,tax_increase,0,A,still out of reach,still out of reach,6310
+baseline,tax_increase,0,A,tax estimate unavailable,tax estimate unavailable,28
+baseline,tax_increase,0,B,affordable only with help,affordable only with help,1422
+baseline,tax_increase,0,B,affordable without help,affordable without help,319
+baseline,tax_increase,0,B,still out of reach,still out of reach,5548
+baseline,tax_increase,0,B,tax estimate unavailable,tax estimate unavailable,28
+baseline,tax_increase,0,C,affordable only with help,affordable only with help,2340
+baseline,tax_increase,0,C,affordable without help,affordable without help,319
+baseline,tax_increase,0,C,still out of reach,still out of reach,4630
+baseline,tax_increase,0,C,tax estimate unavailable,tax estimate unavailable,28
+rate_5.5pct,mortgage_rate,0.055,A,affordable only with help,affordable only with help,660
+rate_5.5pct,mortgage_rate,0.055,A,affordable only with help,affordable without help,1
+rate_5.5pct,mortgage_rate,0.055,A,affordable without help,affordable without help,318
+rate_5.5pct,mortgage_rate,0.055,A,still out of reach,affordable only with help,320
+rate_5.5pct,mortgage_rate,0.055,A,still out of reach,still out of reach,5990
+rate_5.5pct,mortgage_rate,0.055,A,tax estimate unavailable,tax estimate unavailable,28
+rate_5.5pct,mortgage_rate,0.055,B,affordable only with help,affordable only with help,1422
+rate_5.5pct,mortgage_rate,0.055,B,affordable without help,affordable without help,319
+rate_5.5pct,mortgage_rate,0.055,B,still out of reach,affordable only with help,386
+rate_5.5pct,mortgage_rate,0.055,B,still out of reach,still out of reach,5162
+rate_5.5pct,mortgage_rate,0.055,B,tax estimate unavailable,tax estimate unavailable,28
+rate_5.5pct,mortgage_rate,0.055,C,affordable only with help,affordable only with help,2340
+rate_5.5pct,mortgage_rate,0.055,C,affordable without help,affordable without help,319
+rate_5.5pct,mortgage_rate,0.055,C,still out of reach,affordable only with help,3
+rate_5.5pct,mortgage_rate,0.055,C,still out of reach,still out of reach,4627
+rate_5.5pct,mortgage_rate,0.055,C,tax estimate unavailable,tax estimate unavailable,28
+rate_7.5pct,mortgage_rate,0.075,A,affordable only with help,affordable only with help,431
+rate_7.5pct,mortgage_rate,0.075,A,affordable only with help,still out of reach,230
+rate_7.5pct,mortgage_rate,0.075,A,affordable without help,affordable only with help,34
+rate_7.5pct,mortgage_rate,0.075,A,affordable without help,affordable without help,284
+rate_7.5pct,mortgage_rate,0.075,A,still out of reach,still out of reach,6310
+rate_7.5pct,mortgage_rate,0.075,A,tax estimate unavailable,tax estimate unavailable,28
+rate_7.5pct,mortgage_rate,0.075,B,affordable only with help,affordable only with help,1073
+rate_7.5pct,mortgage_rate,0.075,B,affordable only with help,still out of reach,349
+rate_7.5pct,mortgage_rate,0.075,B,affordable without help,affordable without help,319
+rate_7.5pct,mortgage_rate,0.075,B,still out of reach,still out of reach,5548
+rate_7.5pct,mortgage_rate,0.075,B,tax estimate unavailable,tax estimate unavailable,28
+rate_7.5pct,mortgage_rate,0.075,C,affordable only with help,affordable only with help,2121
+rate_7.5pct,mortgage_rate,0.075,C,affordable only with help,still out of reach,219
+rate_7.5pct,mortgage_rate,0.075,C,affordable without help,affordable without help,319
+rate_7.5pct,mortgage_rate,0.075,C,still out of reach,still out of reach,4630
+rate_7.5pct,mortgage_rate,0.075,C,tax estimate unavailable,tax estimate unavailable,28
+extra_cost_100,extra_monthly_cost,100,A,affordable only with help,affordable only with help,478
+extra_cost_100,extra_monthly_cost,100,A,affordable only with help,still out of reach,183
+extra_cost_100,extra_monthly_cost,100,A,affordable without help,affordable only with help,24
+extra_cost_100,extra_monthly_cost,100,A,affordable without help,affordable without help,294
+extra_cost_100,extra_monthly_cost,100,A,still out of reach,still out of reach,6310
+extra_cost_100,extra_monthly_cost,100,A,tax estimate unavailable,tax estimate unavailable,28
+extra_cost_100,extra_monthly_cost,100,B,affordable only with help,affordable only with help,1202
+extra_cost_100,extra_monthly_cost,100,B,affordable only with help,still out of reach,220
+extra_cost_100,extra_monthly_cost,100,B,affordable without help,affordable without help,319
+extra_cost_100,extra_monthly_cost,100,B,still out of reach,still out of reach,5548
+extra_cost_100,extra_monthly_cost,100,B,tax estimate unavailable,tax estimate unavailable,28
+extra_cost_100,extra_monthly_cost,100,C,affordable only with help,affordable only with help,2327
+extra_cost_100,extra_monthly_cost,100,C,affordable only with help,still out of reach,13
+extra_cost_100,extra_monthly_cost,100,C,affordable without help,affordable without help,319
+extra_cost_100,extra_monthly_cost,100,C,still out of reach,still out of reach,4630
+extra_cost_100,extra_monthly_cost,100,C,tax estimate unavailable,tax estimate unavailable,28
+cap_60000,award_cap,60000,A,affordable only with help,affordable only with help,539
+cap_60000,award_cap,60000,A,affordable only with help,still out of reach,122
+cap_60000,award_cap,60000,A,affordable without help,affordable without help,318
+cap_60000,award_cap,60000,A,still out of reach,still out of reach,6310
+cap_60000,award_cap,60000,A,tax estimate unavailable,tax estimate unavailable,28
+cap_60000,award_cap,60000,B,affordable only with help,affordable only with help,1130
+cap_60000,award_cap,60000,B,affordable only with help,still out of reach,292
+cap_60000,award_cap,60000,B,affordable without help,affordable without help,319
+cap_60000,award_cap,60000,B,still out of reach,still out of reach,5548
+cap_60000,award_cap,60000,B,tax estimate unavailable,tax estimate unavailable,28
+cap_60000,award_cap,60000,C,affordable only with help,affordable only with help,1984
+cap_60000,award_cap,60000,C,affordable only with help,still out of reach,356
+cap_60000,award_cap,60000,C,affordable without help,affordable without help,319
+cap_60000,award_cap,60000,C,still out of reach,still out of reach,4630
+cap_60000,award_cap,60000,C,tax estimate unavailable,tax estimate unavailable,28
+ceiling_450000,price_ceiling,450000,A,affordable only with help,affordable only with help,661
+ceiling_450000,price_ceiling,450000,A,affordable without help,affordable without help,318
+ceiling_450000,price_ceiling,450000,A,still out of reach,still out of reach,6310
+ceiling_450000,price_ceiling,450000,A,tax estimate unavailable,tax estimate unavailable,28
+ceiling_450000,price_ceiling,450000,B,affordable only with help,affordable only with help,1422
+ceiling_450000,price_ceiling,450000,B,affordable without help,affordable without help,319
+ceiling_450000,price_ceiling,450000,B,still out of reach,still out of reach,5548
+ceiling_450000,price_ceiling,450000,B,tax estimate unavailable,tax estimate unavailable,28
+ceiling_450000,price_ceiling,450000,C,affordable only with help,affordable only with help,2340
+ceiling_450000,price_ceiling,450000,C,affordable without help,affordable without help,319
+ceiling_450000,price_ceiling,450000,C,still out of reach,affordable only with help,242
+ceiling_450000,price_ceiling,450000,C,still out of reach,still out of reach,4388
+ceiling_450000,price_ceiling,450000,C,tax estimate unavailable,tax estimate unavailable,28
+size_1,household_size,1,A,affordable only with help,affordable only with help,661
+size_1,household_size,1,A,affordable without help,affordable without help,318
+size_1,household_size,1,A,still out of reach,still out of reach,6310
+size_1,household_size,1,A,tax estimate unavailable,tax estimate unavailable,28
+size_1,household_size,1,B,affordable only with help,still out of reach,1422
+size_1,household_size,1,B,affordable without help,affordable without help,319
+size_1,household_size,1,B,still out of reach,still out of reach,5548
+size_1,household_size,1,B,tax estimate unavailable,tax estimate unavailable,28
+size_1,household_size,1,C,affordable only with help,still out of reach,2340
+size_1,household_size,1,C,affordable without help,affordable without help,319
+size_1,household_size,1,C,still out of reach,still out of reach,4630
+size_1,household_size,1,C,tax estimate unavailable,tax estimate unavailable,28
+size_2,household_size,2,A,affordable only with help,affordable only with help,661
+size_2,household_size,2,A,affordable without help,affordable without help,318
+size_2,household_size,2,A,still out of reach,still out of reach,6310
+size_2,household_size,2,A,tax estimate unavailable,tax estimate unavailable,28
+size_2,household_size,2,B,affordable only with help,affordable only with help,1422
+size_2,household_size,2,B,affordable without help,affordable without help,319
+size_2,household_size,2,B,still out of reach,still out of reach,5548
+size_2,household_size,2,B,tax estimate unavailable,tax estimate unavailable,28
+size_2,household_size,2,C,affordable only with help,still out of reach,2340
+size_2,household_size,2,C,affordable without help,affordable without help,319
+size_2,household_size,2,C,still out of reach,still out of reach,4630
+size_2,household_size,2,C,tax estimate unavailable,tax estimate unavailable,28
+size_4,household_size,4,A,affordable only with help,affordable only with help,661
+size_4,household_size,4,A,affordable without help,affordable without help,318
+size_4,household_size,4,A,still out of reach,still out of reach,6310
+size_4,household_size,4,A,tax estimate unavailable,tax estimate unavailable,28
+size_4,household_size,4,B,affordable only with help,affordable only with help,1422
+size_4,household_size,4,B,affordable without help,affordable without help,319
+size_4,household_size,4,B,still out of reach,still out of reach,5548
+size_4,household_size,4,B,tax estimate unavailable,tax estimate unavailable,28
+size_4,household_size,4,C,affordable only with help,affordable only with help,2340
+size_4,household_size,4,C,affordable without help,affordable without help,319
+size_4,household_size,4,C,still out of reach,still out of reach,4630
+size_4,household_size,4,C,tax estimate unavailable,tax estimate unavailable,28
+cash_5000,available_cash,5000,A,affordable only with help,affordable only with help,529
+cash_5000,available_cash,5000,A,affordable only with help,still out of reach,132
+cash_5000,available_cash,5000,A,affordable without help,affordable only with help,315
+cash_5000,available_cash,5000,A,affordable without help,affordable without help,3
+cash_5000,available_cash,5000,A,still out of reach,still out of reach,6310
+cash_5000,available_cash,5000,A,tax estimate unavailable,tax estimate unavailable,28
+cash_5000,available_cash,5000,B,affordable only with help,affordable only with help,1271
+cash_5000,available_cash,5000,B,affordable only with help,still out of reach,151
+cash_5000,available_cash,5000,B,affordable without help,affordable only with help,316
+cash_5000,available_cash,5000,B,affordable without help,affordable without help,3
+cash_5000,available_cash,5000,B,still out of reach,still out of reach,5548
+cash_5000,available_cash,5000,B,tax estimate unavailable,tax estimate unavailable,28
+cash_5000,available_cash,5000,C,affordable only with help,affordable only with help,2132
+cash_5000,available_cash,5000,C,affordable only with help,still out of reach,208
+cash_5000,available_cash,5000,C,affordable without help,affordable only with help,316
+cash_5000,available_cash,5000,C,affordable without help,affordable without help,3
+cash_5000,available_cash,5000,C,still out of reach,still out of reach,4630
+cash_5000,available_cash,5000,C,tax estimate unavailable,tax estimate unavailable,28
+cash_25000,available_cash,25000,A,affordable only with help,affordable only with help,553
+cash_25000,available_cash,25000,A,affordable only with help,affordable without help,108
+cash_25000,available_cash,25000,A,affordable without help,affordable without help,318
+cash_25000,available_cash,25000,A,still out of reach,affordable only with help,131
+cash_25000,available_cash,25000,A,still out of reach,still out of reach,6179
+cash_25000,available_cash,25000,A,tax estimate unavailable,tax estimate unavailable,28
+cash_25000,available_cash,25000,B,affordable only with help,affordable only with help,986
+cash_25000,available_cash,25000,B,affordable only with help,affordable without help,436
+cash_25000,available_cash,25000,B,affordable without help,affordable without help,319
+cash_25000,available_cash,25000,B,still out of reach,affordable only with help,135
+cash_25000,available_cash,25000,B,still out of reach,still out of reach,5413
+cash_25000,available_cash,25000,B,tax estimate unavailable,tax estimate unavailable,28
+cash_25000,available_cash,25000,C,affordable only with help,affordable only with help,1447
+cash_25000,available_cash,25000,C,affordable only with help,affordable without help,893
+cash_25000,available_cash,25000,C,affordable without help,affordable without help,319
+cash_25000,available_cash,25000,C,still out of reach,affordable only with help,1
+cash_25000,available_cash,25000,C,still out of reach,still out of reach,4629
+cash_25000,available_cash,25000,C,tax estimate unavailable,tax estimate unavailable,28
+debt_0,monthly_debt,0,A,affordable only with help,affordable only with help,661
+debt_0,monthly_debt,0,A,affordable without help,affordable without help,318
+debt_0,monthly_debt,0,A,still out of reach,still out of reach,6310
+debt_0,monthly_debt,0,A,tax estimate unavailable,tax estimate unavailable,28
+debt_0,monthly_debt,0,B,affordable only with help,affordable only with help,1422
+debt_0,monthly_debt,0,B,affordable without help,affordable without help,319
+debt_0,monthly_debt,0,B,still out of reach,still out of reach,5548
+debt_0,monthly_debt,0,B,tax estimate unavailable,tax estimate unavailable,28
+debt_0,monthly_debt,0,C,affordable only with help,affordable only with help,2340
+debt_0,monthly_debt,0,C,affordable without help,affordable without help,319
+debt_0,monthly_debt,0,C,still out of reach,still out of reach,4630
+debt_0,monthly_debt,0,C,tax estimate unavailable,tax estimate unavailable,28
+debt_900,monthly_debt,900,A,affordable only with help,affordable only with help,84
+debt_900,monthly_debt,900,A,affordable only with help,still out of reach,577
+debt_900,monthly_debt,900,A,affordable without help,affordable only with help,176
+debt_900,monthly_debt,900,A,affordable without help,affordable without help,138
+debt_900,monthly_debt,900,A,affordable without help,still out of reach,4
+debt_900,monthly_debt,900,A,still out of reach,still out of reach,6310
+debt_900,monthly_debt,900,A,tax estimate unavailable,tax estimate unavailable,28
+debt_900,monthly_debt,900,B,affordable only with help,affordable only with help,775
+debt_900,monthly_debt,900,B,affordable only with help,still out of reach,647
+debt_900,monthly_debt,900,B,affordable without help,affordable without help,319
+debt_900,monthly_debt,900,B,still out of reach,still out of reach,5548
+debt_900,monthly_debt,900,B,tax estimate unavailable,tax estimate unavailable,28
+debt_900,monthly_debt,900,C,affordable only with help,affordable only with help,2254
+debt_900,monthly_debt,900,C,affordable only with help,still out of reach,86
+debt_900,monthly_debt,900,C,affordable without help,affordable without help,319
+debt_900,monthly_debt,900,C,still out of reach,still out of reach,4630
+debt_900,monthly_debt,900,C,tax estimate unavailable,tax estimate unavailable,28
+tax_5pct,tax_increase,0.05,A,affordable only with help,affordable only with help,638
+tax_5pct,tax_increase,0.05,A,affordable only with help,still out of reach,23
+tax_5pct,tax_increase,0.05,A,affordable without help,affordable only with help,2
+tax_5pct,tax_increase,0.05,A,affordable without help,affordable without help,316
+tax_5pct,tax_increase,0.05,A,still out of reach,still out of reach,6310
+tax_5pct,tax_increase,0.05,A,tax estimate unavailable,tax estimate unavailable,28
+tax_5pct,tax_increase,0.05,B,affordable only with help,affordable only with help,1385
+tax_5pct,tax_increase,0.05,B,affordable only with help,still out of reach,37
+tax_5pct,tax_increase,0.05,B,affordable without help,affordable without help,319
+tax_5pct,tax_increase,0.05,B,still out of reach,still out of reach,5548
+tax_5pct,tax_increase,0.05,B,tax estimate unavailable,tax estimate unavailable,28
+tax_5pct,tax_increase,0.05,C,affordable only with help,affordable only with help,2339
+tax_5pct,tax_increase,0.05,C,affordable only with help,still out of reach,1
+tax_5pct,tax_increase,0.05,C,affordable without help,affordable without help,319
+tax_5pct,tax_increase,0.05,C,still out of reach,still out of reach,4630
+tax_5pct,tax_increase,0.05,C,tax estimate unavailable,tax estimate unavailable,28
+tax_10pct,tax_increase,0.1,A,affordable only with help,affordable only with help,612
+tax_10pct,tax_increase,0.1,A,affordable only with help,still out of reach,49
+tax_10pct,tax_increase,0.1,A,affordable without help,affordable only with help,5
+tax_10pct,tax_increase,0.1,A,affordable without help,affordable without help,313
+tax_10pct,tax_increase,0.1,A,still out of reach,still out of reach,6310
+tax_10pct,tax_increase,0.1,A,tax estimate unavailable,tax estimate unavailable,28
+tax_10pct,tax_increase,0.1,B,affordable only with help,affordable only with help,1344
+tax_10pct,tax_increase,0.1,B,affordable only with help,still out of reach,78
+tax_10pct,tax_increase,0.1,B,affordable without help,affordable without help,319
+tax_10pct,tax_increase,0.1,B,still out of reach,still out of reach,5548
+tax_10pct,tax_increase,0.1,B,tax estimate unavailable,tax estimate unavailable,28
+tax_10pct,tax_increase,0.1,C,affordable only with help,affordable only with help,2337
+tax_10pct,tax_increase,0.1,C,affordable only with help,still out of reach,3
+tax_10pct,tax_increase,0.1,C,affordable without help,affordable without help,319
+tax_10pct,tax_increase,0.1,C,still out of reach,still out of reach,4630
+tax_10pct,tax_increase,0.1,C,tax estimate unavailable,tax estimate unavailable,28
+tax_15pct,tax_increase,0.15,A,affordable only with help,affordable only with help,594
+tax_15pct,tax_increase,0.15,A,affordable only with help,still out of reach,67
+tax_15pct,tax_increase,0.15,A,affordable without help,affordable only with help,9
+tax_15pct,tax_increase,0.15,A,affordable without help,affordable without help,309
+tax_15pct,tax_increase,0.15,A,still out of reach,still out of reach,6310
+tax_15pct,tax_increase,0.15,A,tax estimate unavailable,tax estimate unavailable,28
+tax_15pct,tax_increase,0.15,B,affordable only with help,affordable only with help,1315
+tax_15pct,tax_increase,0.15,B,affordable only with help,still out of reach,107
+tax_15pct,tax_increase,0.15,B,affordable without help,affordable without help,319
+tax_15pct,tax_increase,0.15,B,still out of reach,still out of reach,5548
+tax_15pct,tax_increase,0.15,B,tax estimate unavailable,tax estimate unavailable,28
+tax_15pct,tax_increase,0.15,C,affordable only with help,affordable only with help,2336
+tax_15pct,tax_increase,0.15,C,affordable only with help,still out of reach,4
+tax_15pct,tax_increase,0.15,C,affordable without help,affordable without help,319
+tax_15pct,tax_increase,0.15,C,still out of reach,still out of reach,4630
+tax_15pct,tax_increase,0.15,C,tax estimate unavailable,tax estimate unavailable,28
+tax_20pct,tax_increase,0.2,A,affordable only with help,affordable only with help,568
+tax_20pct,tax_increase,0.2,A,affordable only with help,still out of reach,93
+tax_20pct,tax_increase,0.2,A,affordable without help,affordable only with help,10
+tax_20pct,tax_increase,0.2,A,affordable without help,affordable without help,308
+tax_20pct,tax_increase,0.2,A,still out of reach,still out of reach,6310
+tax_20pct,tax_increase,0.2,A,tax estimate unavailable,tax estimate unavailable,28
+tax_20pct,tax_increase,0.2,B,affordable only with help,affordable only with help,1288
+tax_20pct,tax_increase,0.2,B,affordable only with help,still out of reach,134
+tax_20pct,tax_increase,0.2,B,affordable without help,affordable without help,319
+tax_20pct,tax_increase,0.2,B,still out of reach,still out of reach,5548
+tax_20pct,tax_increase,0.2,B,tax estimate unavailable,tax estimate unavailable,28
+tax_20pct,tax_increase,0.2,C,affordable only with help,affordable only with help,2334
+tax_20pct,tax_increase,0.2,C,affordable only with help,still out of reach,6
+tax_20pct,tax_increase,0.2,C,affordable without help,affordable without help,319
+tax_20pct,tax_increase,0.2,C,still out of reach,still out of reach,4630
+tax_20pct,tax_increase,0.2,C,tax estimate unavailable,tax estimate unavailable,28

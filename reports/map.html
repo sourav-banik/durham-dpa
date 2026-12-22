@@ -1,0 +1,40 @@
+<header>
+  <div class="eyebrow">Durham, North Carolina &nbsp; / &nbsp; Down payment assistance</div>
+  <h1>Newly affordable homes for household <span id="selected">B</span>
+    <small>Recorded sales · January 2024 – November 2026</small>
+  </h1>
+  <div id="profiles" role="group" aria-label="Select a household">
+    <button type="button" aria-pressed="false">A</button>
+    <button type="button" aria-pressed="true">B</button>
+    <button type="button" aria-pressed="false">C</button>
+  </div>
+</header>
+<section id="legend" aria-label="Map legend">
+  <strong>Share affordable only with assistance</strong>
+  <div id="scale"></div>
+  <span class="key small">1–9 sales</span>
+  <span class="key empty">No data</span>
+</section>
+<aside>
+  <section aria-live="polite" id="overview"></section>
+  <img id="chart" src="CHART_IMAGE" alt="Citywide shares affordable without help and with help available">
+  <section id="risk">
+    <label for="tax">Property tax increase</label>
+    <select id="tax">
+      <option value="0">0% · Baseline</option>
+      <option value="0.05">+5%</option>
+      <option value="0.10">+10%</option>
+      <option value="0.15">+15%</option>
+      <option value="0.20">+20%</option>
+    </select>
+    <p>Homes that fall out of budget when only property tax rises. Map colors and chart stay at baseline.</p>
+    <table aria-live="polite">
+      <thead><tr><th>Household</th><th>Affordable at baseline</th><th>Lost</th><th>Share lost</th></tr></thead>
+      <tbody id="losses"></tbody>
+    </table>
+  </section>
+</aside>
+<footer>
+  <span>Select a tract for sales, affordability and tax changes. The model uses 2026 assessments and rates.</span>
+  <span>Durham County · City of Durham · US Census Bureau · Leaflet</span>
+</footer>

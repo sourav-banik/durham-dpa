@@ -1,0 +1,14 @@
+decision,reason,records
+excluded,Excluded property type,5254
+excluded,Missing or nonpositive price,1796
+excluded,Multiple homes on deed,41
+excluded,Reviewed exclusion,7
+excluded,Vacant lot,1727
+retained,Reviewed sale,18
+retained,Single-home sale,8330
+unresolved,Check deed amount,43
+unresolved,Check sale deed,347
+unresolved,Manual hold,3
+unresolved,No assessed building value,181
+unresolved,Unresolved shared deed,29
+unresolved,Unusual price,58

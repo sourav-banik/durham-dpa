@@ -1,0 +1,66 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f7f8f6; color: #19384b; font: 15px/1.4 "Segoe UI", sans-serif }
+#htmlwidget_container {
+  display: grid; max-width: 1460px; margin: auto; padding: 24px 3vw;
+  grid-template-columns: 1.35fr 1fr; grid-template-rows: auto auto 1fr auto;
+  grid-template-areas: "head head" "legend side" "map side" "foot foot";
+  column-gap: 24px
+}
+header { grid-area: head; position: relative; margin: 0 0 20px }
+.eyebrow { color: #007565; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 1.6px }
+h1 { font: 36px/1.18 Georgia, serif; margin: 6px 160px 0 0 }
+h1 small { display: block; font: 15px/1.4 "Segoe UI", sans-serif; color: #506676; margin-top: 6px }
+#profiles { position: absolute; right: 0; bottom: 9px; display: flex; gap: 4px }
+button, select { background: white; border: 1px solid #c6d6d3; color: inherit; font: 600 15px "Segoe UI", sans-serif; border-radius: 7px; cursor: pointer }
+button { height: 42px; width: 46px }
+button[aria-pressed=true] { background: #19384b; border-color: #19384b; color: white }
+button:hover, select:hover { border-color: #007565 }
+#legend { grid-area: legend; background: white; border-radius: 12px 12px 0 0; padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px }
+#legend strong { width: 100%; font-size: 16px }
+#scale { display: flex; flex: 1; min-width: 280px; margin-right: 8px }
+#scale span { flex: 1; border-top: solid 10px; padding-top: 3px; white-space: nowrap; text-align: center }
+.key:before { content: ""; display: inline-block; width: 13px; height: 13px; vertical-align: -2px; margin-right: 5px }
+.small:before { background: #f7c46d; outline: 1px dashed #94581c }
+.empty:before { background: #a7b4bf }
+#tract-map { grid-area: map; min-height: 485px; height: 100% !important; background: #e9efed; border-radius: 0 0 12px 12px }
+.leaflet-control-zoom, .leaflet-bar { box-shadow: none !important; border-color: #bfcecf !important }
+.leaflet-interactive:hover { stroke: #19384b; stroke-width: 2 }
+.leaflet-popup-content { font: 14px/1.45 "Segoe UI", sans-serif; color: #19384b; width: 250px !important }
+.leaflet-popup-content strong { font-size: 17px }
+.leaflet-popup-content div { display: flex; justify-content: space-between; margin-top: 5px; gap: 8px }
+.leaflet-popup-content .note { color: #925008; font-size: 13px }
+.leaflet-popup-content .tax { border-top: 1px solid #d4e0df; padding-top: 6px }
+aside { grid-area: side; background: white; border-radius: 12px; padding: 20px 22px; min-width: 0 }
+#overview { padding-bottom: 16px; border-bottom: 1px solid #dce6e5 }
+#overview strong { display: block; font: 28px Georgia, serif; margin: 5px 0; color: #006b5c }
+#chart { display: block; width: 100%; margin: 14px auto }
+#risk { border-top: 1px solid #dce6e5; padding-top: 16px }
+label { font-size: 18px; font-weight: 650; line-height: 36px }
+select { float: right; height: 36px; padding: 0 8px }
+p { color: #506676; font-size: 14px; margin: 6px 0 12px }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+th, td { padding: 6px; text-align: right; border-bottom: 1px solid #e9efed }
+th { color: #506676; font-weight: 600; font-size: 12px }
+th:first-child,td:first-child { text-align: left }
+td:nth-child(3) { font-weight: 700 }
+tr.active { background: #e4f5ef; color: #006453 }
+footer { grid-area: foot; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; padding: 14px 0; color: #506676; font-size: 12px }
+@media(max-width:940px) {
+  #htmlwidget_container { grid-template-columns: 100%; grid-template-rows: auto;
+    grid-template-areas: "head" "legend" "map" "side" "foot"; padding: 16px }
+  #tract-map { height: 65vh !important; min-height: 400px }
+  aside { margin-top: 16px }
+  #chart { max-width: 570px }
+}
+@media(max-width:640px) {
+  h1 { font-size: 28px; margin-right: 0 }
+  #profiles { position: static; margin-top: 14px }
+  #legend, aside { padding: 14px }
+  #scale { min-width: 100%; font-size: 12px }
+  .leaflet-popup-content { width: 218px !important; font-size: 13px }
+  .leaflet-popup-content strong { font-size: 15px }
+  .leaflet-control-zoom { margin-top: 45px !important }
+  label { font-size: 15px }
+  select { font-size: 14px; padding: 0 3px }
+  th, td { padding: 5px 3px }
+}

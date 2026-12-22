@@ -1,0 +1,10 @@
+scenario,monthly_rent,rent_growth,home_growth,maintenance,selling_cost,investment_return,discount_rate
+Baseline,1700,0.03,0.02,0.01,0.06,0.05,0.03
+Lower rent,1300,0.03,0.02,0.01,0.06,0.05,0.03
+Higher rent,2200,0.03,0.02,0.01,0.06,0.05,0.03
+Flat rent,1700,0,0.02,0.01,0.06,0.05,0.03
+Flat home value,1700,0.03,0,0.01,0.06,0.05,0.03
+Falling home value,1700,0.03,-0.02,0.01,0.06,0.05,0.03
+Higher maintenance,1700,0.03,0.02,0.02,0.06,0.05,0.03
+Higher selling cost,1700,0.03,0.02,0.01,0.09,0.05,0.03
+Higher investment return,1700,0.03,0.02,0.01,0.06,0.08,0.03

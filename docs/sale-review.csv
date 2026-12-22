@@ -1,0 +1,21 @@
+REID,sale_date,price_usd,sale_book,sale_page,properties_on_deed,sum_of_prices_usd,arcgis_book,arcgis_page,billing_sale,sale_decision,bill_comparable,sale_note
+100050,2024-01-31,425000,010045,00921,1,425000,010045,00921,match,use,yes,One property. Sale date and price verified.
+100243,2024-02-08,230000,010050,00010,1,230000,010050,00010,match,use,yes,Lot 15 block 9 and sale history agree. Plat references differ.
+100200,2024-06-12,1000000,010119,00272,1,1000000,010119,00272,match,use,yes,One property. Sale date and price verified.
+100791,2024-09-30,445000,010179,00636,1,445000,010661,00328,match,use,yes,Sale predates two zero-price transfers. Use the historical sale deed.
+100349,2024-10-16,335000,010189,00164,1,335000,010189,00164,match,use,yes,One property. Sale date and price verified.
+100100,2024-12-19,285000,010227,00452,1,285000,010227,00452,match,use,yes,One property. Sale date and price verified.
+100069,2025-02-07,425000,010252,00638,1,425000,010252,00638,match,use,yes,One property. Sale date and price verified.
+100505,2025-02-28,370000,010263,00425,1,370000,010263,00425,match,use,yes,Use the 2025 sale. A separate earlier sale appears in the history.
+101606,2025-04-30,360000,010297,00486,1,360000,010297,00486,match,use,yes,One property. Sale date and price verified.
+101525,2025-06-05,1700000,010321,00673,1,1700000,010321,00673,match,use,yes,One property. Sale date and price verified.
+100063,2025-07-15,491667,010346,00394,3,1475000,010347,00318,missing,exclude,yes,Three-property allocation. Register 193682 conflicts with tax records 103682.
+100070,2025-07-15,412500,010346,00403,2,825000,010347,00327,missing,exclude,yes,Two-property allocation. The next day a zero-price deed replaced the sale deed.
+100661,2025-09-04,378750,010378,00701,4,1515000,010378,00701,missing,exclude,yes,Four-property allocation. Two parcels are outside the original sample.
+100211,2026-05-04,865000,010536,00666,1,865000,010536,00666,match,use,yes,One property. Sale date and price verified.
+100503,2026-05-14,215000,010543,00919,1,215000,010543,00919,match,use,yes,One property. Sale date and price verified.
+100551,2026-08-26,320000,010614,00013,1,320000,010614,00013,older,use,yes,One property. Sale date and price verified.
+101002,2026-09-03,166500,010619,00189,1,166500,010619,00189,missing,hold,yes,Same property also transferred for $117500 on this date. Review both deeds.
+100644,2026-10-15,400000,010642,00083,1,400000,010642,00083,missing,use,yes,One property. Sale date and price verified.
+101477,2026-11-09,6500,010655,00313,1,6500,010655,00313,missing,hold,yes,Only $6500 against $635940 taxable value. Whole-home market terms unverified.
+101237,2026-11-30,398000,010665,00221,1,398000,010665,00221,older,use,yes,One property. Sale date and price verified.

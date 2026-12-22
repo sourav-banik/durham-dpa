@@ -1,0 +1,9 @@
+assumption,value,unit,source_date,source
+mortgage_rate,0.065,annual_rate,2026-12-21,Project proposal
+closing_cost_rate,0.03,fraction_of_price,2026-12-21,Project proposal
+minimum_down_payment_rate,0.05,fraction_of_price,2026-12-21,Project proposal
+homeowners_insurance,150,USD_per_month,2026-12-21,Project proposal
+association_dues,0,USD_per_month,2026-12-21,Project proposal
+extra_monthly_cost,0,USD_per_month,2026-12-21,Project proposal section 5
+mortgage_insurance_rate,0.005,annual_fraction_of_initial_loan,2026-12-21,Project proposal
+mortgage_insurance_ltv_threshold,0.80,fraction_of_price,2026-12-21,Project proposal

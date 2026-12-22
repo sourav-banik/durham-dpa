@@ -1,0 +1,5 @@
+bill_status,retained_sales,usable_sales,missing_tax_sales
+comparable,7107,7107,0
+matched but unsuitable,182,176,6
+unresolved,6,5,1
+unmatched,22,1,21

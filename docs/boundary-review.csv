@@ -1,0 +1,11 @@
+REID,point_source,observation
+232517,parcel,The address point falls southeast of the main roof. The parcel point is outside and no mapped building confirms inclusion.
+237341,parcel,The line runs close to the parcel point. The address point falls inside but no footprint confirms the house is inside.
+232714,building,The parcel point falls in the wooded backyard. The main footprint is wholly inside and the address point agrees.
+232516,parcel,The diagonal line crosses the lot. Both the parcel point and the mapped house are inside.
+126062,parcel,The tract line cuts the southern edge. The house and both points agree on tract 37063001710.
+232499,parcel,The eastern edge enters Durham. Both points lie outside.
+232554,parcel,The southern portion enters Durham. The roof and both points are north of the line.
+232563,parcel,The city line wraps around the lot. Both points fall outside.
+232577,parcel,The narrow northern end enters Durham. Both points remain outside.
+145413,parcel,The tract line crosses the western tip. The house and both points are in tract 37063002024.

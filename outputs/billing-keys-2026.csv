@@ -1,0 +1,4 @@
+key,missing_rows,unique_keys,repeated_keys,repeated_rows
+REID,0,132648,0,0
+PIN,0,127856,443,4792
+PIN + PIN_EXT,436,132208,2,4
